@@ -3,6 +3,7 @@ const connectDB = require("./dbConnect");
 const User = require("./models/User");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const authenticate = require("./middleware/authenticate");
 const app = express();
 app.use(express.json());
 
@@ -84,11 +85,19 @@ return token
     }
     delete user._doc.password;
     //TODO: JSON web token Create
-    const token = jwt.sign(user._doc, "sectet-key");
+    const token = jwt.sign(user._doc, "secret-key", { expiresIn: "10s" });
     return res.status(200).json({ message: "login successfull", token });
   } catch (error) {
     next(error);
   }
+});
+
+app.get("/privet", authenticate, (req, res) => {
+  console.log("i am the user : ", req.user);
+  return res.status(201).json({ message: "i am privet route" });
+});
+app.get("/public", (req, res) => {
+  res.status(201).json({ message: "i am public route" });
 });
 
 app.get("/", (_req, res) => {

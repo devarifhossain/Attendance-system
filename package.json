@@ -1,14 +1,14 @@
 {
   "name": "attendance-server",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "attendance system  login register ",
+  "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon server.js"
   },
   "keywords": [],
-  "author": "",
+  "author": "Arif Hossain",
   "license": "ISC",
   "dependencies": {
     "bcryptjs": "^3.0.2",
